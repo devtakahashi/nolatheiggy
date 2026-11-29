@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Nola Club is an unofficial fan project inspired by Nola the Italian Greyhound. Explore the photo gallery and check the fan token's launch status.">
+  <title>Nola Club · The little dog with big opinions</title>
+  <link rel="icon" href="media/nola.webp">
+  <script>
+    try {
+      if (localStorage.getItem('nola-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="wordmark" href="./"><img src="media/nola.webp" alt="" width="30" height="30"> Nola<span>Club</span></a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Dark mode">
+        <span class="theme-indicator" aria-hidden="true"></span>
+        <span class="theme-icon sun" aria-hidden="true">☀</span>
+        <span class="theme-icon moon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+  <main class="page">
+    <section class="profile" aria-labelledby="profile-name">
+      <div class="avatar-wrap">
+        <div class="avatar-frame"><img class="avatar" src="media/nola.webp" alt="Nola the Italian Greyhound wearing a blue sunflower hat" width="150" height="150"></div>
+        <span class="avatar-sparkle" aria-hidden="true">✦</span>
+      </div>
+      <div class="profile-copy">
+        <p class="handle">@nola.club</p>
+        <div class="profile-title"><h1 id="profile-name">Nola the Iggy</h1><span class="ticker">$NOLA</span></div>
+        <p class="tagline">The little dog with big opinions.</p>
+        <p class="bio">An unofficial fan club for Nola and Sprout, two Italian Greyhound sisters with a closet worth following.</p>
+        <div class="actions">
+          <button type="button" class="button primary" data-dialog="token">Token details</button>
+          <a class="button secondary" href="https://www.instagram.com/nolatheiggy/" target="_blank" rel="noopener noreferrer">Nola’s Instagram</a>
+        </div>
+      </div>
+    </section>
+    <section class="highlights" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading" class="visually-hidden">Highlights</h2>
+      <button type="button" class="highlight" data-dialog="token"><span class="ring"><span class="highlight-art token-art" aria-hidden="true">✦</span></span><span>Token</span></button>
+      <button type="button" class="highlight" data-dialog="nola"><span class="ring"><img src="media/nola.webp" alt="" width="60" height="60"></span><span>Meet Nola</span></button>
+      <button type="button" class="highlight" data-dialog="sprout"><span class="ring"><img src="media/sprout.webp" alt="" width="60" height="60"></span><span>Baby Sprout</span></button>
+      <button type="button" class="highlight" data-dialog="knit"><span class="ring"><img src="media/knit.webp" alt="" width="60" height="60"></span><span>The Fits</span></button>
+      <button type="button" class="highlight" data-dialog="sunny"><span class="ring"><img src="media/sunny.webp" alt="" width="60" height="60"></span><span>Best Of</span></button>
+    </section>
+
+    <section class="gallery" aria-labelledby="gallery-heading">
+      <div class="gallery-bar">
+        <h2 id="gallery-heading"><span class="grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Photo gallery</h2>
+        <span>4 posts</span>
+      </div>
+      <div class="photo-grid">
+        <button type="button" class="photo-card" data-dialog="portrait">
+          <img src="media/portrait.webp" alt="Close-up of a grey Italian Greyhound on a sofa" width="291" height="151">
+          <span>On the couch</span>
+        </button>
+        <button type="button" class="photo-card" data-dialog="cap">
+          <img src="media/cap.webp" alt="Italian Greyhound wearing a green cap and blue hood" width="291" height="151">
+          <span>The green cap</span>
+        </button>
+        <button type="button" class="photo-card" data-dialog="purple">
+          <img src="media/purple.webp" alt="Italian Greyhound wearing a purple knit outfit" width="67" height="68">
+          <span>Purple knit</span>
+        </button>
+        <button type="button" class="photo-card" data-dialog="fireside">
+          <img src="media/fireside.webp" alt="A row of blue flames in the fireplace" width="292" height="92">
+          <span>By the fire</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="site-footer"><span>Nola Club</span><p>Independent fan project with no affiliation with Nola’s owners.</p></footer>
+  </main>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-inner">
+      <form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form>
+      <img id="detail-image" alt="" hidden>
+      <h2 id="detail-title"></h2>
+      <p id="detail-copy"></p>
+    </div>
+  </dialog>
+</body>
+</html>
