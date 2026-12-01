@@ -417,16 +417,28 @@ profileSource.target = '_blank'
 profileSource.rel = 'noopener noreferrer'
 const badge = element('span', 'source-badge', '✓')
 badge.setAttribute('aria-hidden', 'true')
-profileSource.append(badge, element('span', 'source-label', 'Verified on Instagram'))
+profileSource.append(badge)
+profileSource.setAttribute('aria-label', '@nolatheiggy, verified original profile')
+profileSource.title = 'Verified original profile'
+document.querySelector('.profile .actions a[href*="instagram.com"]')?.remove()
 document.querySelector('.profile-copy .handle').after(profileSource)
 
 const styles = element('style')
 styles.textContent = [
-  '.profile-source { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; color:var(--accent); font-size:.85rem; margin:0 0 6px }',
-  '.source-badge { width:17px; height:17px; display:inline-grid; place-items:center; border-radius:50%; background:#1464ad; color:white; font-weight:800 }',
+  '.profile-source { display:inline-flex; align-items:center; gap:6px; color:var(--ink); font-weight:700; font-size:.85rem; margin:0 0 6px }',
+  '.source-badge { width:18px; height:18px; display:inline-grid; place-items:center; background:#0095f6; color:white; font-weight:800; font-size:12px; clip-path:polygon(50% 0,62% 11%,78% 7%,84% 23%,97% 31%,94% 47%,100% 61%,86% 71%,82% 88%,65% 88%,50% 100%,36% 88%,19% 89%,15% 73%,1% 62%,7% 48%,3% 32%,17% 24%,22% 8%,38% 11%) }',
   '.source-label,.discussion-note { color:var(--muted); font-size:.82rem }',
   '.gallery-bar { gap:10px; flex-wrap:wrap } .gallery-bar h2 { margin-right:auto }',
-  '.photo-card video { display:block; width:100%; aspect-ratio:1.36; object-fit:cover }',
+  '.highlights { overflow-x:auto; justify-content:flex-start; padding:4px; scrollbar-width:thin }',
+  '.highlights .highlight { flex:0 0 74px }',
+  '.photo-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px }',
+  '.photo-grid .photo-card { display:block; width:100%; aspect-ratio:3/4; border-radius:3px }',
+  '.photo-grid .photo-card img,.photo-grid .photo-card video { display:block; width:100%; height:100%; aspect-ratio:auto; object-fit:cover }',
+  '.photo-grid .photo-card > span { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }',
+  '.gallery-bar button[aria-pressed="true"] { color:var(--accent); background:var(--soft) }',
+  '.gallery-more { display:flex; justify-content:center; margin-top:22px }',
+  '.gallery-more .button { min-width:140px }',
+  '@media(max-width:680px){.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.highlights .highlight{flex-basis:65px}}',
   '.gallery-badge { position:absolute; top:8px; right:8px; padding:4px 7px; background:#201b2be8; color:white; border-radius:6px }',
   '#nola-gallery-post { width:min(980px,calc(100% - 24px)); overflow:auto }',
   '.post-layout { display:grid; grid-template-columns:minmax(0,1.24fr) minmax(0,1fr) }',
@@ -456,7 +468,16 @@ document.head.append(styles)
 const gallery = document.querySelector('.photo-grid')
 const counter = document.querySelector('.gallery-bar > span')
 const filter = button('Saved posts')
-counter.before(filter)
+const videos = button('Videos')
+counter.before(videos, filter)
+
+const more = element('a', 'button secondary', 'View more')
+more.href = profileSource.href
+more.target = '_blank'
+more.rel = 'noopener noreferrer'
+const moreRow = element('div', 'gallery-more')
+moreRow.append(more)
+gallery.after(moreRow)
 
 const modal = element('dialog')
 modal.id = 'nola-gallery-post'
@@ -472,7 +493,7 @@ modal.innerHTML = [
   '<button class="button secondary" type="button" data-save><i class="post-bookmark" aria-hidden="true"></i><span>Save</span></button>',
   '<button class="button secondary" type="button" data-share>Share</button></div>',
   '<input class="share-url" readonly hidden aria-label="Share link">',
-  '<h3>Comments</h3><p class="discussion-note" data-source-note>Prefilled comments are quoted from Instagram. New reactions start here.</p>',
+  '<h3>Comments</h3><p class="discussion-note" data-source-note>Prefilled comments are quoted from the original posts.</p>',
   '<ul class="discussion-list"></ul><p class="discussion-status" role="status"></p>',
   '<div class="discussion-compose"></div><p class="discussion-note" data-storage-note></p></div></div>'
 ].join('')
@@ -492,7 +513,7 @@ const visitor = read('nola-discussion-visitor', null) || crypto.randomUUID()
 write('nola-discussion-visitor', visitor)
 const local = read('nola-discussion-local', {})
 const saved = read('nola-bookmarks', {})
-let current, discussion, slide, showSaved = false, version = 0, busy = false
+let current, discussion, slide, showSaved = false, videosOnly = false, version = 0, busy = false
 let replyTarget = null
 
 function media(post, index, thumbnail = false) {
@@ -512,17 +533,32 @@ function media(post, index, thumbnail = false) {
   return node
 }
 
+function isVideo(post) {
+  return post.files[0].toLowerCase().endsWith('.mp4')
+}
+
+posts.sort((a, b) => Number(isVideo(b)) - Number(isVideo(a)))
+
 function renderGrid() {
-  const visible = showSaved ? posts.filter(post => saved[post.id]) : posts
-  counter.textContent = visible.length + (visible.length === 1 ? ' post' : ' posts')
+  const visible = showSaved ? posts.filter(post => saved[post.id])
+    : videosOnly ? posts.filter(isVideo) : posts
+  const item = videosOnly ? ' video' : ' post'
+  counter.textContent = visible.length + item + (visible.length === 1 ? '' : 's')
   filter.textContent = showSaved ? 'All posts' : 'Saved posts'
   filter.setAttribute('aria-pressed', String(showSaved))
+  videos.textContent = videosOnly ? 'All posts' : 'Videos'
+  videos.setAttribute('aria-pressed', String(videosOnly))
+  moreRow.hidden = showSaved || videosOnly
+
   gallery.replaceChildren()
   if (!visible.length) gallery.append(element('p', '', 'No saved posts yet.'))
   for (const post of visible) {
     const card = button('', 'photo-card')
-    const label = post.files[0].endsWith('.mp4') ? '▶ Video' : post.files.length + ' photos'
-    card.append(media(post, 0, true), element('span', '', post.title), element('small', 'gallery-badge', label))
+    const video = isVideo(post)
+    const badge = element('small', 'gallery-badge', video ? '▶' : '▣')
+    badge.setAttribute('aria-hidden', 'true')
+    card.setAttribute('aria-label', post.title + (video ? ', video' : ', ' + post.files.length + ' photos'))
+    card.append(media(post, 0, true), element('span', '', post.title), badge)
     card.onclick = () => openPost(post)
     gallery.append(card)
   }
@@ -550,7 +586,7 @@ function commentRow(comment, nested = false) {
   const row = element('li')
   const label = element('strong', '', comment.author || 'Visitor')
   row.append(label)
-  if (comment.author) row.append(element('span', 'discussion-note', ' · Instagram'))
+  if (comment.author) row.append(element('span', 'discussion-note', ' · Original comment'))
   row.append(element('p', '', comment.body))
   const actions = element('div', 'discussion-actions')
   const heart = button('', '')
@@ -714,7 +750,16 @@ async function openPost(post) {
 
 previous.onclick = () => renderSlide(slide - 1)
 next.onclick = () => renderSlide(slide + 1)
-filter.onclick = () => { showSaved = !showSaved; renderGrid() }
+filter.onclick = () => {
+  showSaved = !showSaved
+  videosOnly = false
+  renderGrid()
+}
+videos.onclick = () => {
+  videosOnly = !videosOnly
+  showSaved = false
+  renderGrid()
+}
 find('[data-share]').onclick = () => {
   const url = new URL(location.href)
   url.searchParams.set('post', current.id)
