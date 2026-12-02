@@ -443,12 +443,23 @@ styles.textContent = [
   '#nola-gallery-post { width:min(980px,calc(100% - 24px)); overflow:auto }',
   '.post-layout { display:grid; grid-template-columns:minmax(0,1.24fr) minmax(0,1fr) }',
   '.post-stage { background:#17121e; color:white; display:grid; align-content:center; touch-action:pan-y }',
-  '.post-frame img,.post-frame video { display:block; width:100%; height:min(66dvh,620px); object-fit:contain }',
-  '.carousel-nav { display:flex; align-items:center; justify-content:center; gap:8px; padding:7px }',
-  '.carousel-dots { display:flex; justify-content:center; flex-wrap:wrap }',
-  '.carousel-nav button { background:transparent; border:0; color:#bcb2ca; min-width:27px; min-height:32px; padding:0 }',
-  '.carousel-nav button[aria-current="true"] { color:white } .carousel-nav button:disabled { opacity:.35; cursor:default }',
-  '.carousel-nav > button { background:#382d49; border-radius:50%; min-width:34px; font-size:1.25rem }',
+  '.post-media { position:relative; min-width:0 }',
+  '.post-caption .caption-tag { color:var(--accent-strong); font-weight:600 }',
+  '.gallery-badge.gallery-stack { width:32px; height:29px; display:grid; place-items:center; padding:0 }',
+  '.gallery-stack-mark { width:12px; height:12px; background:#fff; border-radius:3px; position:relative; transform:translate(-1px,-1px) }',
+  '.gallery-stack-mark::after { content:""; position:absolute; inset:3px -3px -3px 3px; border:1px solid #fff; border-radius:3px }',
+  '.slide-feedback { position:absolute; top:12px; left:50%; transform:translateX(-50%); z-index:1; display:flex; align-items:center; gap:8px; width:max-content; max-width:calc(100% - 24px); padding:6px 9px; border-radius:8px; background:#17121ee8; color:#fff; font-size:.82rem }',
+  '.post-frame { width:100%; height:min(66dvh,620px) }',
+  '.post-frame img,.post-frame video { display:block; width:100%; height:100%; object-fit:contain }',
+  '.carousel-nav { position:absolute; inset:0; pointer-events:none }',
+  '.carousel-nav button { pointer-events:auto }',
+  '.carousel-nav > button[data-prev],.carousel-nav > button[data-next] { position:absolute; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:36px; height:36px; padding:0; border:0; border-radius:50%; background:#ffffffed; color:#21172c; font-size:1.45rem; line-height:1; box-shadow:0 1px 6px #0006 }',
+  '.carousel-nav > button[data-prev] { left:10px } .carousel-nav > button[data-next] { right:10px }',
+  '.carousel-nav button:disabled { visibility:hidden }',
+  '.carousel-dots { position:absolute; inset:auto 52px 9px; display:flex; justify-content:center; flex-wrap:wrap; gap:1px }',
+  '.carousel-dots button { width:24px; height:26px; border:0; padding:0; display:grid; place-items:center; background:transparent }',
+  '.carousel-dots button::before { content:""; width:7px; height:7px; border-radius:50%; background:#ffffff9c; box-shadow:0 0 3px #000a }',
+  '.carousel-dots button[aria-current="true"]::before { background:#fff; width:9px; height:9px }',
   '.discussion-panel { padding:22px; max-height:78dvh; overflow:auto; min-width:0 }',
   '.discussion-panel h2 { margin:0 38px 10px 0; font-family:Georgia,serif }',
   '.post-caption,.discussion-list { overflow-wrap:anywhere } .post-caption { white-space:pre-wrap }',
@@ -456,12 +467,17 @@ styles.textContent = [
   '.post-actions button[aria-pressed="true"],.discussion-actions button[aria-pressed="true"] { color:var(--accent); background:var(--soft) }',
   '.discussion-list,.discussion-thread { list-style:none; padding:0 } .discussion-thread { margin:8px 0 4px 12px; padding-left:12px; border-left:1px solid var(--line) }',
   '.discussion-list > li { border-top:1px solid var(--line); padding:10px 0 } .discussion-list p { margin:4px 0 }',
+  '.comment-content { display:grid; grid-template-columns:34px minmax(0,1fr); gap:10px; align-items:start }',
+  '.comment-avatar { display:block; width:34px; height:34px; border-radius:50%; object-fit:cover; background:var(--soft) }',
+  '.avatar-picker { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:7px 0 }',
+  '.avatar-picker .button { min-height:34px; padding:3px 9px }',
+  '.avatar-feedback:empty { display:none }',
   '.discussion-actions button { padding:3px 7px; min-height:32px; border:1px solid var(--line); background:var(--bg); border-radius:6px; font-size:.85rem }',
   '.discussion-form { display:flex; gap:6px; margin-top:6px } .discussion-form input,.share-url { min-width:0; width:100%; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:var(--panel); padding:8px; font:inherit }',
   '.discussion-status:empty { display:none } .discussion-status { margin:9px 0; color:var(--accent) }',
   '.post-bookmark { width:12px; height:15px; display:inline-block; margin-right:6px; background:currentColor; vertical-align:middle; clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%,0 0,20% 20%,20% 62%,50% 44%,80% 62%,80% 20%,20% 20%) }',
   '[aria-pressed="true"] .post-bookmark { clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%) }',
-  '@media(max-width:680px){.post-layout{grid-template-columns:1fr}.discussion-panel{max-height:none;overflow:visible;padding:16px}.post-frame img,.post-frame video{height:min(50dvh,520px)}}'
+  '@media(max-width:680px){.post-layout{grid-template-columns:1fr}.discussion-panel{max-height:none;overflow:visible;padding:16px}.post-frame{height:min(50dvh,520px)}}'
 ].join('\n')
 document.head.append(styles)
 
@@ -484,10 +500,11 @@ modal.id = 'nola-gallery-post'
 modal.setAttribute('aria-labelledby', 'post-name')
 modal.innerHTML = [
   '<form method="dialog"><button class="close" aria-label="Close post" autofocus>×</button></form>',
-  '<div class="post-layout"><div class="post-stage"><div class="post-frame"></div>',
+  '<div class="post-layout"><div class="post-stage"><div class="post-media"><div class="post-frame"></div>',
+  '<div class="slide-feedback" hidden><span role="status"></span><button class="button secondary" type="button" data-retry-slide hidden>Retry</button></div>',
   '<div class="carousel-nav"><button type="button" data-prev aria-label="Previous image">‹</button>',
   '<div class="carousel-dots"></div><button type="button" data-next aria-label="Next image">›</button>',
-  '<span class="visually-hidden" role="status"></span></div></div>',
+  '<span class="visually-hidden" role="status"></span></div></div></div>',
   '<div class="discussion-panel"><h2 id="post-name"></h2><p class="post-caption"></p>',
   '<div class="post-actions"><button class="button secondary" type="button" data-heart></button>',
   '<button class="button secondary" type="button" data-save><i class="post-bookmark" aria-hidden="true"></i><span>Save</span></button>',
@@ -502,6 +519,8 @@ document.body.append(modal)
 const find = selector => modal.querySelector(selector)
 const frame = find('.post-frame')
 const dots = find('.carousel-dots')
+const slideFeedback = find('.slide-feedback')
+const retrySlide = find('[data-retry-slide]')
 const previous = find('[data-prev]')
 const next = find('[data-next]')
 const list = find('.discussion-list')
@@ -515,6 +534,62 @@ const local = read('nola-discussion-local', {})
 const saved = read('nola-bookmarks', {})
 let current, discussion, slide, showSaved = false, videosOnly = false, version = 0, busy = false
 let replyTarget = null
+let slideRequest = 0
+const photoCache = new Map()
+
+const avatarChoices = ['nola', 'portrait', 'cap', 'knit', 'sprout', 'sunny', 'purple']
+const uploadedAvatar = /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/
+let visitorAvatar = read('nola-comment-avatar', '')
+
+function avatarIndex(seed) {
+  let hash = 0
+  for (const char of seed) hash = (Math.imul(31, hash) + char.codePointAt(0)) >>> 0
+  return hash % avatarChoices.length
+}
+
+const visitorDefault = 'default-' + avatarIndex(visitor)
+
+function avatarURL(value, seed) {
+  if (typeof value === 'string' && value.length <= 16000 && uploadedAvatar.test(value)) return value
+  const match = typeof value === 'string' && /^default-([0-6])$/.exec(value)
+  return 'media/' + avatarChoices[match ? Number(match[1]) : avatarIndex(seed)] + '.webp'
+}
+
+function avatarImage(value, seed) {
+  const picture = element('img', 'comment-avatar')
+  picture.alt = ''
+  picture.width = picture.height = 34
+  picture.src = avatarURL(value, seed)
+  picture.addEventListener('error', () => { picture.src = 'media/nola.webp' }, { once: true })
+  return picture
+}
+
+async function prepareAvatar(file) {
+  if (file.size > 8 * 1024 * 1024) throw new Error('Choose an image under 8 MB.')
+  const bitmap = await createImageBitmap(file)
+  try {
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 80
+    const ctx = canvas.getContext('2d')
+    const size = Math.min(bitmap.width, bitmap.height)
+    ctx.fillStyle = '#ffffff'
+    ctx.fillRect(0, 0, 80, 80)
+    ctx.drawImage(bitmap, (bitmap.width - size) / 2, (bitmap.height - size) / 2, size, size, 0, 0, 80, 80)
+    const url = canvas.toDataURL('image/jpeg', 0.76)
+    if (url.length > 16000 || !uploadedAvatar.test(url)) throw new Error('Choose a different image.')
+    return url
+  } finally {
+    bitmap.close()
+  }
+}
+
+function renderCaption(caption) {
+  const parts = caption.split(/(#[\p{L}\p{M}\p{N}_]+)/gu)
+  const nodes = parts.map((part, index) => index % 2
+    ? element('span', 'caption-tag', part)
+    : document.createTextNode(part))
+  find('.post-caption').replaceChildren(...nodes)
+}
 
 function media(post, index, thumbnail = false) {
   const file = post.files[index]
@@ -555,22 +630,64 @@ function renderGrid() {
   for (const post of visible) {
     const card = button('', 'photo-card')
     const video = isVideo(post)
-    const badge = element('small', 'gallery-badge', video ? '▶' : '▣')
+    const stack = !video && post.files.length > 1
+    const badge = element('small', 'gallery-badge' + (stack ? ' gallery-stack' : ''), video ? '▶' : '')
+    if (stack) badge.append(element('i', 'gallery-stack-mark'))
     badge.setAttribute('aria-hidden', 'true')
     card.setAttribute('aria-label', post.title + (video ? ', video' : ', ' + post.files.length + ' photos'))
-    card.append(media(post, 0, true), element('span', '', post.title), badge)
+    card.append(media(post, 0, true), element('span', '', post.title))
+    if (stack || video) card.append(badge)
     card.onclick = () => openPost(post)
     gallery.append(card)
   }
 }
 
+function prepareSlide(index) {
+  let photo = photoCache.get(index)
+  if (!photo) {
+    const image = media(current, index)
+    const ready = image.decode()
+    photo = { image, ready }
+    photoCache.set(index, photo)
+    ready.catch(() => {
+      if (photoCache.get(index) === photo) photoCache.delete(index)
+    })
+  }
+  return photo
+}
+
+function showSlideFeedback(message = '', retry = false) {
+  slideFeedback.hidden = !message
+  slideFeedback.querySelector('span').textContent = message
+  retrySlide.hidden = !retry
+}
+
 function renderSlide(index) {
+  const request = ++slideRequest
   slide = Math.max(0, Math.min(index, current.files.length - 1))
-  frame.replaceChildren(media(current, slide))
   previous.disabled = slide === 0
   next.disabled = slide === current.files.length - 1
   Array.from(dots.children).forEach((dot, i) => dot.setAttribute('aria-current', String(i === slide)))
   find('.carousel-nav [role="status"]').textContent = 'Photo ' + (slide + 1) + ' of ' + current.files.length
+  showSlideFeedback()
+  if (isVideo(current)) {
+    frame.replaceChildren(media(current, slide))
+    return
+  }
+
+  const { image, ready } = prepareSlide(slide)
+  if (!image.complete || !image.naturalWidth) showSlideFeedback('Loading photo…')
+  ready.then(() => {
+    if (request !== slideRequest) return
+    if (frame.firstChild !== image) frame.replaceChildren(image)
+    showSlideFeedback()
+  }).catch(() => {
+    if (request === slideRequest) showSlideFeedback('This photo couldn’t load.', true)
+  })
+
+  for (const neighbor of [slide - 1, slide + 1]) {
+    if (neighbor >= 0 && neighbor < current.files.length) prepareSlide(neighbor)
+  }
 }
 
 function reactionButton(node, target, name) {
@@ -584,10 +701,11 @@ function reactionButton(node, target, name) {
 
 function commentRow(comment, nested = false) {
   const row = element('li')
-  const label = element('strong', '', comment.author || 'Visitor')
-  row.append(label)
-  if (comment.author) row.append(element('span', 'discussion-note', ' · Original comment'))
-  row.append(element('p', '', comment.body))
+  const content = element('div', 'comment-content')
+  const body = element('div')
+  body.append(element('strong', '', comment.author || 'Visitor'))
+  if (comment.author) body.append(element('span', 'discussion-note', ' · Original comment'))
+  body.append(element('p', '', comment.body))
   const actions = element('div', 'discussion-actions')
   const heart = button('', '')
   reactionButton(heart, comment.id, 'comment by ' + (comment.author || 'a visitor'))
@@ -598,11 +716,13 @@ function commentRow(comment, nested = false) {
     reply.onclick = () => {
       replyTarget = comment
       renderComposer()
-      compose.querySelector('input').focus()
+      compose.querySelector('.discussion-form input').focus()
     }
     actions.append(reply)
   }
-  row.append(actions)
+  body.append(actions)
+  content.append(avatarImage(comment.avatar, comment.author || comment.id), body)
+  row.append(content)
   return row
 }
 
@@ -627,6 +747,53 @@ function renderDiscussion() {
   compose.querySelector('button[type="submit"]').disabled = !discussion || busy
 }
 
+function avatarPicker() {
+  const picker = element('div', 'avatar-picker')
+  const preview = avatarImage(visitorAvatar || visitorDefault, visitor)
+  const pickerButton = button('Upload avatar')
+  const remove = button('Use default')
+  const fileInput = element('input')
+  const feedback = element('span', 'discussion-note avatar-feedback')
+  feedback.setAttribute('role', 'status')
+  fileInput.type = 'file'
+  fileInput.accept = 'image/jpeg,image/png,image/webp,image/avif,image/gif'
+  fileInput.hidden = true
+  remove.hidden = !visitorAvatar
+  pickerButton.onclick = () => fileInput.click()
+  remove.onclick = () => {
+    visitorAvatar = ''
+    write('nola-comment-avatar', visitorAvatar)
+    preview.src = avatarURL(visitorDefault, visitor)
+    remove.hidden = true
+    feedback.textContent = ''
+  }
+  fileInput.onchange = async () => {
+    const file = fileInput.files[0]
+    if (!file) return
+    pickerButton.disabled = remove.disabled = true
+    const submit = compose.querySelector('button[type="submit"]')
+    submit.disabled = true
+    feedback.textContent = ''
+    try {
+      const url = await prepareAvatar(file)
+      if (!picker.isConnected) return
+      visitorAvatar = url
+      write('nola-comment-avatar', url)
+      preview.src = url
+      remove.hidden = false
+    } catch (error) {
+      if (picker.isConnected) feedback.textContent = file.size > 8 * 1024 * 1024
+        ? error.message : 'Couldn’t open that image. Try a JPEG, PNG, or WebP.'
+    } finally {
+      fileInput.value = ''
+      pickerButton.disabled = remove.disabled = false
+      submit.disabled = !discussion || busy
+    }
+  }
+  picker.append(preview, pickerButton, remove, fileInput, feedback)
+  return picker
+}
+
 function renderComposer(draft = '') {
   const form = element('form', 'discussion-form')
   const label = replyTarget ? 'Reply to ' + (replyTarget.author || 'visitor') : 'Add a comment'
@@ -645,7 +812,8 @@ function renderComposer(draft = '') {
     if (!body) return
     const id = input.dataset.pending || crypto.randomUUID()
     input.dataset.pending = id
-    if (await mutate('comments', { id, parent: replyTarget?.id ?? null, body })) {
+    const avatar = visitorAvatar || visitorDefault
+    if (await mutate('comments', { id, parent: replyTarget?.id ?? null, body, avatar })) {
       replyTarget = null
       renderComposer()
     }
@@ -657,7 +825,7 @@ function renderComposer(draft = '') {
     cancel.onclick = () => { replyTarget = null; renderComposer(input.value) }
     compose.append(cancel)
   }
-  compose.append(form)
+  compose.append(avatarPicker(), form)
   submit.disabled = !discussion || busy
 }
 
@@ -678,7 +846,7 @@ async function mutate(section, data) {
   busy = true
   status.textContent = ''
   renderDiscussion()
-  const input = compose.querySelector('input')
+  const input = compose.querySelector('.discussion-form input')
   input.readOnly = true
   let success = false
   try {
@@ -713,7 +881,9 @@ async function openPost(post) {
   status.textContent = discussionURL ? 'Loading comments…' : ''
   note.textContent = discussionURL ? 'Bookmarks stay in this browser.' : 'Comments, replies, likes and bookmarks are stored in this browser.'
   find('#post-name').textContent = post.title
-  find('.post-caption').textContent = post.caption
+  renderCaption(post.caption)
+  photoCache.clear()
+  frame.replaceChildren()
   share.hidden = true
   const bookmark = find('[data-save]')
   bookmark.querySelector('span').textContent = saved[post.id] ? 'Saved' : 'Save'
@@ -726,7 +896,7 @@ async function openPost(post) {
   }
   find('.carousel-nav').hidden = post.files.length === 1
   dots.replaceChildren(...post.files.map((_, index) => {
-    const dot = button('●', '')
+    const dot = button('', '')
     dot.setAttribute('aria-label', 'Photo ' + (index + 1))
     dot.onclick = () => renderSlide(index)
     return dot
@@ -750,6 +920,7 @@ async function openPost(post) {
 
 previous.onclick = () => renderSlide(slide - 1)
 next.onclick = () => renderSlide(slide + 1)
+retrySlide.onclick = () => renderSlide(slide)
 filter.onclick = () => {
   showSaved = !showSaved
   videosOnly = false
@@ -789,7 +960,10 @@ frame.addEventListener('touchend', event => {
 
 modal.addEventListener('click', event => { if (event.target === modal) modal.close() })
 modal.addEventListener('close', () => {
+  if (modal.open) return
   version++
+  slideRequest++
+  photoCache.clear()
   frame.replaceChildren()
   if (showSaved) renderGrid()
 })

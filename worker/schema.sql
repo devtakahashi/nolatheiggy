@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS comments (
   parent TEXT,
   body TEXT NOT NULL CHECK(length(body) BETWEEN 1 AND 280),
   created INTEGER NOT NULL,
+  avatar TEXT,
   PRIMARY KEY(post, id)
 );
 CREATE INDEX IF NOT EXISTS comments_order ON comments(post, created, id);

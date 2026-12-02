@@ -1,6 +1,7 @@
 import starterIds from './posts.mjs'
 
 const idPattern = /^[a-z0-9-]{1,48}$/i
+const avatarPattern = /^(?:default-[0-6]|data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2})$/
 const visitorPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 
 export default {
@@ -31,7 +32,7 @@ export default {
     try {
       if (!section && request.method === 'GET') {
         const [comments, likes] = await db.batch([
-          db.prepare('SELECT id, parent, body FROM comments WHERE post = ? ORDER BY created, id').bind(post),
+          db.prepare('SELECT id, parent, body, avatar FROM comments WHERE post = ? ORDER BY created, id').bind(post),
           db.prepare('SELECT target, COUNT(*) AS count, MAX(visitor = ?) AS mine FROM likes WHERE post = ? GROUP BY target').bind(visitor, post)
         ])
         return json({ comments: comments.results, likes: Object.fromEntries(likes.results.map(row => [row.target, { count: row.count, mine: Boolean(row.mine) }])) })
@@ -44,14 +45,18 @@ export default {
         if (!body || body.length > 280 || typeof data?.id !== 'string' || !visitorPattern.test(data.id)) {
           return json({ error: 'Enter a comment between 1 and 280 characters' }, 400)
         }
+        const avatar = data.avatar ?? null
+        if (avatar !== null && (typeof avatar !== 'string' || avatar.length > 16000 || !avatarPattern.test(avatar))) {
+          return json({ error: 'Invalid avatar' }, 400)
+        }
         let parent = null
         if (data.parent != null) {
           const target = await findTarget(data.parent)
           if (!target || target.parent) return json({ error: 'Comment not found' }, 404)
           parent = target.id
         }
-        await db.prepare('INSERT OR IGNORE INTO comments (post, id, parent, body, created) VALUES (?, ?, ?, ?, ?)')
-          .bind(post, data.id, parent, body, Date.now()).run()
+        await db.prepare('INSERT OR IGNORE INTO comments (post, id, parent, body, created, avatar) VALUES (?, ?, ?, ?, ?, ?)')
+          .bind(post, data.id, parent, body, Date.now(), avatar).run()
         return json({ ok: true }, 201)
       }
       if (section === 'likes' && request.method === 'PUT') {
@@ -83,7 +88,7 @@ async function readBody(request) {
     const { done, value } = await reader.read()
     if (done) break
     size += value.byteLength
-    if (size > 4096) {
+    if (size > 20000) {
       await reader.cancel()
       throw new RangeError('Request body too large')
     }
