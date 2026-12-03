@@ -76,5 +76,13 @@ export default {
   "seat-by-the-window": [
     "ig-1",
     "ig-2"
+  ],
+  "red-harness-day": [
+    "ig-1",
+    "ig-2"
+  ],
+  "couch-supervisor": [
+    "ig-1",
+    "ig-2"
   ]
 }

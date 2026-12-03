@@ -1,7 +1,5 @@
-# Nola Club gallery and highlights update
+# Nola Club LINK and mobile update
 
-Replace index.html, app.js, and style.css at the repository root. Add media/discount-cover.webp and media/etsy-logo.svg to the existing media folder. Keep the existing photo and video uploads in place.
+Replace app.js and style.css at the root of devtakahashi/nolatheiggy. The two new posts use Adventure1.jpg and BabyNola5.jpg from the existing uploads.
 
-If you use the optional worker for shared comments and likes, replace worker/posts.mjs and redeploy that Worker. This registers the three new photo posts.
-
-Etsy wordmark source: https://commons.wikimedia.org/wiki/File:Etsy_logo.svg
+If the optional shared-comments Worker is deployed, replace worker/posts.mjs and redeploy it so both new posts can accept shared likes and comments.

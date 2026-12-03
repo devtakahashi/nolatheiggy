@@ -144,8 +144,25 @@ dialog::backdrop { background: #120b20aa; }
 .story-progress { display: flex; gap: 3px; }
 .story-progress i { flex: 1; height: 3px; background: #ffffff55; border-radius: 3px; }
 .story-progress i.active { background: #fff; }
-.story-link { position: absolute; inset: 80px 48px auto; display: flex; justify-content: center; }
-.story-link .button { background: #f9f4ff; color: #39234f; text-align: center; }
+.story-link {
+  position:absolute; inset:auto 0 0; display:flex; justify-content:center; align-items:flex-end;
+  padding:36px 24px clamp(27px,7dvh,52px); pointer-events:none;
+  background:linear-gradient(transparent,#140d20a6);
+}
+.story-link:empty { display:none; }
+.story-link-cta {
+  position:relative; pointer-events:auto; display:inline-block;
+  padding:0 14px 12px; border:0; background:none; color:#ffedab; cursor:pointer;
+  font:italic 800 clamp(41px,12vw,63px)/1 "Segoe Print","Bradley Hand","Comic Sans MS",Georgia,cursive;
+  text-decoration:none; letter-spacing:.045em; text-shadow:2px 3px 0 #33243d,0 0 12px #1e1723;
+  transform:rotate(-7deg);
+}
+.story-link-cta::after {
+  content:""; position:absolute; height:10px; bottom:3px; left:8%; width:83%;
+  border-bottom:3px solid currentColor; border-radius:0 0 60% 50%; transform:rotate(-4deg);
+}
+.story-link-cta:hover { color:#fff8dc; }
+.story-link-cta:focus-visible { outline:2px solid #fff8dc; outline-offset:4px; }
 .story-arrow {
   position: absolute; top: 50%; transform: translateY(-50%); width: 35px; height: 35px;
   background: #f9f4ff; color: #39234f; border-radius: 50%; border: 0; padding: 0;

@@ -391,6 +391,48 @@ const posts = [
         true
       ]
     ]
+  },
+  {
+    "id": "red-harness-day",
+    "title": "Red harness day",
+    "files": [
+      "Adventure1.jpg"
+    ],
+    "mobileOnly": true,
+    "caption": "Red harness on. I’m ready to walk. Don’t ask whose pace we’re going at. ❤️\n\n#iggy #italiangreyhound #adventuredog",
+    "comments": [
+      [
+        "Nola Club",
+        "That red harness really suits her.",
+        true
+      ],
+      [
+        "Nola Club",
+        "She looks like she’s already picked the route.",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "couch-supervisor",
+    "title": "Couch supervisor",
+    "files": [
+      "BabyNola5.jpg"
+    ],
+    "mobileOnly": true,
+    "caption": "I’ll be supervising from the couch today. Please bring all questions and snacks directly to me. 🛋️\n\n#iggy #italiangreyhound #babynola",
+    "comments": [
+      [
+        "Nola Club",
+        "That face says the snacks are late.",
+        true
+      ],
+      [
+        "Nola Club",
+        "The couch is clearly her office.",
+        true
+      ]
+    ]
   }
 ]
 
@@ -607,7 +649,9 @@ function renderStory(index) {
   storyMessage.hidden = true
   storyLink.replaceChildren()
   if (item.url) {
-    const link = element('a', 'button secondary', item.title)
+    const link = element('a', 'story-link-cta', 'LINK')
+    link.setAttribute('aria-label', 'LINK · ' + item.title)
+    link.title = item.title
     link.href = item.url
     link.target = '_blank'
     link.rel = 'noopener noreferrer'
@@ -618,7 +662,9 @@ function renderStory(index) {
     if (post) {
       storyVideo.onloadeddata = () => { storyVideo.hidden = false }
       storyVideo.src = mediaPath(post.files[0]) + '#t=0.1'
-      const play = button('Open Christmas hat video')
+      const play = button('LINK', 'story-link-cta')
+      play.setAttribute('aria-label', 'LINK · Open Christmas hat video')
+      play.title = 'Open Christmas hat video'
       play.onclick = () => {
         pendingStoryPost = post
         story.close()
@@ -790,7 +836,7 @@ function avatarImage(value, seed) {
 }
 
 const originalAvatarSlots = new Map()
-for (const post of [...posts, christmasPost]) {
+for (const post of [...posts.filter(post => !post.mobileOnly), christmasPost]) {
   post.comments.forEach(([author], index) => {
     if (author.toLowerCase() !== 'nolatheiggy') {
       originalAvatarSlots.set(post.id + ':ig-' + (index + 1), originalAvatarSlots.size)
@@ -801,7 +847,7 @@ for (const post of [...posts, christmasPost]) {
 function commentAvatar(comment, isNola) {
   if (isNola) return postAuthorAvatar()
   const slot = originalAvatarSlots.get(current.id + ':' + comment.id)
-  if (slot === undefined) return avatarImage(comment.avatar, comment.id)
+  if (slot === undefined) return avatarImage(comment.avatar, current.id + ':' + comment.id)
 
   const photo = element('span', 'comment-avatar avatar-photo-tile')
   photo.setAttribute('aria-hidden', 'true')
@@ -859,9 +905,12 @@ function isVideo(post) {
 
 posts.sort((a, b) => Number(isVideo(b)) - Number(isVideo(a)))
 
+const compactGallery = window.matchMedia('(max-width: 680px)')
+
 function renderGrid() {
+  const galleryPosts = compactGallery.matches ? posts : posts.filter(post => !post.mobileOnly)
   const visible = showSaved ? posts.filter(post => saved[post.id])
-    : videosOnly ? posts.filter(isVideo) : posts
+    : videosOnly ? galleryPosts.filter(isVideo) : galleryPosts
   const item = videosOnly ? ' video' : ' post'
   counter.textContent = visible.length + item + (visible.length === 1 ? '' : 's')
   filter.textContent = showSaved ? 'All posts' : 'Saved posts'
@@ -1227,6 +1276,7 @@ modal.addEventListener('close', () => {
   if (showSaved) renderGrid()
 })
 
+compactGallery.addEventListener('change', renderGrid)
 renderGrid()
 const postParam = new URLSearchParams(location.search).get('post')
 const linked = posts.find(post => post.id === postParam)
