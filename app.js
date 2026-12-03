@@ -331,6 +331,66 @@ const posts = [
         "They look similar"
       ]
     ]
+  },
+  {
+    "id": "garden-stroll",
+    "title": "Garden stroll",
+    "files": [
+      "BabyNola1.jpg"
+    ],
+    "caption": "A little sunshine and a very serious garden stroll. The outfit was planned. The zoomies were not. 🌼\n\n#iggy #italiangreyhound #nolatheiggy",
+    "comments": [
+      [
+        "Nola Club",
+        "The little outfit is ready for a garden party.",
+        true
+      ],
+      [
+        "Nola Club",
+        "Those legs were made for zoomies.",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "red-rock-lookout",
+    "title": "Red rock lookout",
+    "files": [
+      "adventure2.jpg"
+    ],
+    "caption": "The trail had a view, so I stopped and gave it a pose. 🏜️\n\n#iggy #italiangreyhound #adventuredog",
+    "comments": [
+      [
+        "Nola Club",
+        "She found the best spot for a photo.",
+        true
+      ],
+      [
+        "Nola Club",
+        "Those red rocks look incredible.",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "seat-by-the-window",
+    "title": "Seat by the window",
+    "files": [
+      "BabyNola2.jpg"
+    ],
+    "caption": "I claimed the blue seat. The cushion was part of the deal. 💙\n\n#iggy #italiangreyhound #babynola",
+    "comments": [
+      [
+        "Nola Club",
+        "That blue seat looks made for her.",
+        true
+      ],
+      [
+        "Nola Club",
+        "She’s keeping an eye on everything from there.",
+        true
+      ]
+    ]
   }
 ]
 
@@ -343,7 +403,6 @@ const highlightAssets = {
 }
 const shopLinks = {
   "etsy":"https://www.etsy.com/shop/nolatheiggy/?etsrc=sdt&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAadysEEGM-KOG0igChb1gMO7JK4NunLXQNy3w8WeDZbnsFnBRwDfWlYsB78Vtw_aem_iPUvRhLdIyGpgrqUhCdQlQ&dd_referrer=https%3A%2F%2Fl.instagram.com%2F",
-  "doghat":"https://www.amazon.sg/dp/B07K2XHTTQ?ref_=mr_referred_us_sg_sg&th=1",
   "sunnies":"https://www.amazon.sg/dp/B09JWKSQ6D?ref_=mr_referred_us_sg_sg&th=1",
   "yoda":"https://www.amazon.com/dp/B089T9FTXQ?lv=shuf&linkCode=ml1&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf8BeFhuc6TJWd_x5Z3ROthHv8AT37nMqsUtAYTVHbLTyu9uoIS6a98H64-5w_aem_IB249H-_BE7AxYkJloGdsA&tag=nolatheiggy-20&channelId=704&ref_=cm_sw_r_as_gl_undefined&plpRedirect=mhFallback&th=1",
   "fittrack":"https://fitracking.com/?cjevent=558ef710bc9811ed81c652310a1cb827&utm_campaign=Sarah+Thisted&utm_medium=Affiliate&utm_source=CJ&utm_content=100802271&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaelQjMnvs4MpNGYiLNvym34_aO_Jr5WOj6lP0UfahgpTDr1qZw0EHmUzOqvUQ_aem_-2Cgg5EKcc8QtfpJPEbnHg"
@@ -404,8 +463,6 @@ styles.textContent = [
   '.source-badge { width:18px; height:18px; display:inline-grid; place-items:center; background:#0095f6; color:white; font-weight:800; font-size:12px; clip-path:polygon(50% 0,62% 11%,78% 7%,84% 23%,97% 31%,94% 47%,100% 61%,86% 71%,82% 88%,65% 88%,50% 100%,36% 88%,19% 89%,15% 73%,1% 62%,7% 48%,3% 32%,17% 24%,22% 8%,38% 11%) }',
   '.source-label,.discussion-note { color:var(--muted); font-size:.82rem }',
   '.gallery-bar { gap:10px; flex-wrap:wrap } .gallery-bar h2 { margin-right:auto }',
-  '.highlights { overflow-x:auto; justify-content:flex-start; padding:4px; scrollbar-width:thin }',
-  '.highlights .highlight { flex:0 0 74px }',
   '.photo-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px }',
   '.photo-grid .photo-card { display:block; width:100%; aspect-ratio:3/4; border-radius:3px }',
   '.photo-grid .photo-card img,.photo-grid .photo-card video { display:block; width:100%; height:100%; aspect-ratio:auto; object-fit:cover }',
@@ -413,7 +470,7 @@ styles.textContent = [
   '.gallery-bar button[aria-pressed="true"] { color:var(--accent); background:var(--soft) }',
   '.gallery-more { display:flex; justify-content:center; margin-top:22px }',
   '.gallery-more .button { min-width:140px }',
-  '@media(max-width:680px){.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.highlights .highlight{flex-basis:65px}}',
+  '@media(max-width:680px){.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}',
   '.gallery-badge { position:absolute; top:8px; right:8px; padding:4px 7px; background:#201b2be8; color:white; border-radius:6px }',
   '#nola-gallery-post { width:min(980px,calc(100% - 24px)); overflow:auto }',
   '.post-layout { display:grid; grid-template-columns:minmax(0,1.24fr) minmax(0,1fr) }',
@@ -481,12 +538,10 @@ const highlights = {
   links: {
     title: 'Links',
     slides: [
-      { file: highlightAssets.etsy, title: 'Shop Nola on Etsy', url: shopLinks.etsy },
-      { file: 'media/nola.webp', title: 'Dog hat', url: shopLinks.doghat },
+      { file: highlightAssets.christmasCover, title: 'Christmas hat', post: 'christmas-hat' },
       { file: highlightAssets.sunnies, title: 'Sunnies', url: shopLinks.sunnies },
       { file: highlightAssets.yoda, title: 'Yoda', url: shopLinks.yoda },
-      { file: highlightAssets.fittrack, title: 'FitTrack', url: shopLinks.fittrack },
-      { file: highlightAssets.christmasCover, title: 'Christmas hat', post: 'christmas-hat' }
+      { file: highlightAssets.fittrack, title: 'FitTrack', url: shopLinks.fittrack }
     ]
   },
   baby: {
@@ -824,7 +879,8 @@ function renderGrid() {
     const badge = element('small', 'gallery-badge' + (stack ? ' gallery-stack' : ''), video ? '▶' : '')
     if (stack) badge.append(element('i', 'gallery-stack-mark'))
     badge.setAttribute('aria-hidden', 'true')
-    card.setAttribute('aria-label', post.title + (video ? ', video' : ', ' + post.files.length + ' photos'))
+    const kind = video ? 'video' : post.files.length === 1 ? 'photo' : post.files.length + ' photos'
+    card.setAttribute('aria-label', post.title + ', ' + kind)
     card.append(media(post, 0, true), element('span', '', post.title))
     if (stack || video) card.append(badge)
     card.onclick = () => openPost(post)
@@ -903,7 +959,9 @@ function commentRow(comment, nested = false) {
     name.append(verified)
   }
   body.append(name)
-  if (comment.author) body.append(element('span', 'discussion-note', ' · Original comment'))
+  if (comment.author) {
+    body.append(element('span', 'discussion-note', comment.generated ? ' · Starter comment' : ' · Original comment'))
+  }
   body.append(element('p', '', comment.body))
   const actions = element('div', 'discussion-actions')
   const heart = button('', '')
@@ -927,7 +985,9 @@ function commentRow(comment, nested = false) {
 
 function renderDiscussion() {
   reactionButton(find('[data-heart]'), 'post', 'post')
-  const starter = current.comments.map(([author, body], i) => ({ id: 'ig-' + (i + 1), author: '@' + author, body }))
+  const starter = current.comments.map(([author, body, generated], i) => ({
+    id: 'ig-' + (i + 1), author: generated ? author : '@' + author, body, generated
+  }))
   const comments = discussion?.comments ?? []
   const parentRows = [...starter, ...comments.filter(comment => !comment.parent)]
   list.replaceChildren()
@@ -942,7 +1002,7 @@ function renderDiscussion() {
     list.append(row)
   }
   if (!parentRows.length) list.append(element('li', '', 'Be the first to comment.'))
-  find('[data-source-note]').hidden = !starter.length
+  find('[data-source-note]').hidden = !starter.some(comment => !comment.generated)
   compose.querySelector('button[type="submit"]').disabled = !discussion || busy
 }
 

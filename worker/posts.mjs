@@ -1,5 +1,7 @@
 export default {
-  "christmas-hat": ["ig-1"],
+  "christmas-hat": [
+    "ig-1"
+  ],
   "whimsical": [
     "ig-1",
     "ig-2"
@@ -62,5 +64,17 @@ export default {
     "ig-2",
     "ig-3",
     "ig-4"
+  ],
+  "garden-stroll": [
+    "ig-1",
+    "ig-2"
+  ],
+  "red-rock-lookout": [
+    "ig-1",
+    "ig-2"
+  ],
+  "seat-by-the-window": [
+    "ig-1",
+    "ig-2"
   ]
 }
