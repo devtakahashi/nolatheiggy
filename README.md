@@ -1,13 +1,11 @@
-# Nola Club carousel and avatar update
+# Nola Club highlights update
 
-Replace the root **app.js** in **devtakahashi/nolatheiggy** with the file in this ZIP. Commit the change. It uses the media already in the repository.
+Replace index.html, app.js, and style.css at the root of devtakahashi/nolatheiggy. Add the new media/comment-avatars.webp to the existing media folder. The other gallery and highlight media stay where they already are in the repository.
 
-## Shared comments
+The Christmas video is added to the front of the gallery and the final slide in Links once GitHub Pages serves the MP4. The expected root filename is listed under christmasPost in app.js. If GitHub saves the video under a different name, use the exact committed filename there. The slide shows a coming-soon message while the file is unavailable.
 
-The current GitHub site stores comments in the browser. If you use the optional Cloudflare Worker for shared discussion, deploy the included updated Worker so uploaded avatars can be shared.
+The optional highlight artwork filenames are etsylink.webp, sunnieslink.PNG, yodasnoodlink.PNG, and fittrack.jpg. These sit at the repo root. Each link works even while its artwork is pending.
 
-For an existing D1 database created by the earlier Worker, run the following once from the worker folder:
+To activate the Pump.fun pill button, set data-pump-url in index.html to the full Pump.fun URL.
 
-    npx wrangler d1 execute nola-club-discussion --remote --file=./avatar-migration.sql
-
-For a new blank D1 database, run schema.sql in place of avatar-migration.sql. Set your actual database ID in wrangler.toml first. Then deploy the Worker and set discussionURL in the root app.js to its HTTPS URL.
+If you have deployed the optional shared-comment Worker, replace worker/posts.mjs with the file in this ZIP, then redeploy the existing Worker. This registers the Christmas post for shared comments and likes.

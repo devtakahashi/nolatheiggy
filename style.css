@@ -110,3 +110,48 @@ dialog::backdrop { background: #120b20aa; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Highlight viewer */
+.pump-pill {
+  display: inline-block;
+  width: 22px;
+  height: 12px;
+  margin-left: 7px;
+  border: 1px solid #207352;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #56dc9a 50%, #f5f8f5 50%);
+  transform: rotate(-38deg);
+}
+.button[aria-disabled="true"] { cursor: default; }
+.button[aria-disabled="true"]:hover { filter: none; border-color: var(--line); }
+
+.story-dialog {
+  width: min(390px, calc(100vw - 28px), calc((100dvh - 32px) * .662));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  background: #1a1423;
+  color: #fff;
+  overflow: hidden;
+}
+.story-stage { position: relative; aspect-ratio: 2 / 3; }
+.story-image, .story-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; touch-action: pan-y; }
+.story-video { pointer-events: none; }
+.story-header { position: absolute; inset: 0 0 auto; padding: 13px 14px 22px; background: linear-gradient(#17121ee6, transparent); }
+.story-header h2 { margin: 10px 40px 0 0; font-size: 1rem; }
+.story-header .close { top: 24px; width: 32px; height: 32px; color: #fff; background: #241c30; border-color: #ffffff66; font-size: 21px; }
+.story-progress { display: flex; gap: 3px; }
+.story-progress i { flex: 1; height: 3px; background: #ffffff55; border-radius: 3px; }
+.story-progress i.active { background: #fff; }
+.story-link { position: absolute; inset: 80px 48px auto; display: flex; justify-content: center; }
+.story-link .button { background: #f9f4ff; color: #39234f; text-align: center; }
+.story-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 35px; height: 35px;
+  background: #f9f4ff; color: #39234f; border-radius: 50%; border: 0; padding: 0;
+  font-size: 24px; line-height: 1;
+}
+.story-back { left: 7px; }
+.story-next { right: 7px; }
+.story-message { position: absolute; inset: auto 16px 11px; margin: 0; padding: 7px 10px; background: #1a1423e6; border-radius: 6px; }
+.avatar-photo-tile { background-image: url(media/comment-avatars.webp); background-size: 800% 600%; }
+.comment-author-name { display: inline-flex; align-items: center; gap: 5px; }
+.comment-author-name .source-badge { width: 14px; height: 14px; font-size: 9px; }

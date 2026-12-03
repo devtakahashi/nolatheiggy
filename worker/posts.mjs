@@ -1,4 +1,5 @@
 export default {
+  "christmas-hat": ["ig-1"],
   "whimsical": [
     "ig-1",
     "ig-2"

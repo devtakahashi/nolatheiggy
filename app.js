@@ -16,68 +16,14 @@ themeToggle.addEventListener('click', () => {
   } catch {}
 })
 
-const highlights = {
-  token: {
-    title: '$NOLA token',
-    copy: 'Launch details are pending. The contract address and trading link will appear here once announced.'
-  },
-  nola: {
-    title: 'Meet Nola',
-    image: 'nola',
-    alt: 'Nola wearing her blue sunflower hat',
-    copy: 'Granola, better known as Nola, is an Italian Greyhound and big sister to Sprout.'
-  },
-  sprout: {
-    title: 'Baby Sprout',
-    image: 'sprout',
-    alt: 'Sprout in the Baby Sprout highlight photo',
-    copy: 'Sprout is Nola’s little sister.'
-  },
-  knit: {
-    title: 'The Fits',
-    image: 'knit',
-    alt: 'Italian Greyhound in a pink knit outfit',
-    copy: 'A pink knit from the sisters’ wardrobe.'
-  },
-  sunny: {
-    title: 'Best Of',
-    image: 'sunny',
-    alt: 'Italian Greyhound in a blue hood',
-    copy: 'A close-up in a blue hood.'
-  }
-}
-
-const dialog = document.querySelector('#detail-dialog')
-const title = document.querySelector('#detail-title')
-const image = document.querySelector('#detail-image')
-const copy = document.querySelector('#detail-copy')
-
-document.querySelectorAll('[data-dialog]').forEach(button => {
-  button.addEventListener('click', () => {
-    const highlight = highlights[button.dataset.dialog]
-    const photo = button.querySelector('img')
-    const imageSource = highlight
-      ? (highlight.image ? 'media/' + highlight.image + '.webp' : null)
-      : photo.getAttribute('src')
-    title.textContent = highlight ? highlight.title : button.querySelector('span').textContent
-    copy.textContent = highlight?.copy ?? ''
-    copy.hidden = !copy.textContent
-    image.hidden = !imageSource
-    if (imageSource) {
-      image.src = imageSource
-      image.alt = highlight?.alt ?? photo.alt
-    } else {
-      image.removeAttribute('src')
-      image.alt = ''
-    }
-    dialog.showModal()
-  })
+const tokenDialog = document.querySelector('#detail-dialog')
+document.querySelector('[data-dialog="token"]').addEventListener('click', () => {
+  document.querySelector('#detail-title').textContent = '$NOLA token'
+  document.querySelector('#detail-image').hidden = true
+  document.querySelector('#detail-copy').textContent = 'Launch details are pending. The contract address and trading link will appear here once announced.'
+  tokenDialog.showModal()
 })
-
-dialog.addEventListener('click', event => {
-  if (event.target === dialog) dialog.close()
-})
-
+tokenDialog.addEventListener('click', event => { if (event.target === tokenDialog) tokenDialog.close() })
 
 ;(() => {
 const posts = [
@@ -388,6 +334,35 @@ const posts = [
   }
 ]
 
+const highlightAssets = {
+  "etsy": "etsylink.webp",
+  "sunnies": "sunnieslink.PNG",
+  "yoda": "yodasnoodlink.PNG",
+  "fittrack": "fittrack.jpg",
+  "christmasCover": "559158268_18107536783589372_7939067294402124784_n.jpg"
+}
+const shopLinks = {
+  "etsy":"https://www.etsy.com/shop/nolatheiggy/?etsrc=sdt&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAadysEEGM-KOG0igChb1gMO7JK4NunLXQNy3w8WeDZbnsFnBRwDfWlYsB78Vtw_aem_iPUvRhLdIyGpgrqUhCdQlQ&dd_referrer=https%3A%2F%2Fl.instagram.com%2F",
+  "doghat":"https://www.amazon.sg/dp/B07K2XHTTQ?ref_=mr_referred_us_sg_sg&th=1",
+  "sunnies":"https://www.amazon.sg/dp/B09JWKSQ6D?ref_=mr_referred_us_sg_sg&th=1",
+  "yoda":"https://www.amazon.com/dp/B089T9FTXQ?lv=shuf&linkCode=ml1&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf8BeFhuc6TJWd_x5Z3ROthHv8AT37nMqsUtAYTVHbLTyu9uoIS6a98H64-5w_aem_IB249H-_BE7AxYkJloGdsA&tag=nolatheiggy-20&channelId=704&ref_=cm_sw_r_as_gl_undefined&plpRedirect=mhFallback&th=1",
+  "fittrack":"https://fitracking.com/?cjevent=558ef710bc9811ed81c652310a1cb827&utm_campaign=Sarah+Thisted&utm_medium=Affiliate&utm_source=CJ&utm_content=100802271&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaelQjMnvs4MpNGYiLNvym34_aO_Jr5WOj6lP0UfahgpTDr1qZw0EHmUzOqvUQ_aem_-2Cgg5EKcc8QtfpJPEbnHg"
+}
+const christmasPost = {
+  "id": "christmas-hat",
+  "title": "Christmas hat",
+  "caption": "What’s your Christmas wish this year?\n\nMine is to never wear this hat again🙃\nJK I actually love this hat it makes me feel cozy and secure don’t come for my mum xx❤️\n\n#iggy #iggypuppy #iggysofinstagram #iggysoftheworld #italiangreyhound #italiangreyhoundsofinstagram #italiangreyhoundpuppy #iggiesofinstagram #iggies #iggiesoftheworld #iggiesofig #sighthound #sighthoundsofinstagram #sighthounds #sighthoundlove #dogsofinstagram #mydogiscutest #boopmynose",
+  "files": [
+    "What’s your Christmas wish this yearMine is to never wear this hat again🙃JK I actually love thi.mp4"
+  ],
+  "comments": [
+    [
+      "adamboughner",
+      "Poor dog lol"
+    ]
+  ]
+}
+
 // Set this to your deployed Cloudflare Worker URL to enable shared discussion.
 const discussionURL = ''
 
@@ -490,6 +465,162 @@ styles.textContent = [
 ].join('\n')
 document.head.append(styles)
 
+const pumpFollow = document.querySelector('[data-pump-url]')
+const pumpURL = pumpFollow.dataset.pumpUrl.trim()
+if (pumpURL) {
+  pumpFollow.href = pumpURL
+  pumpFollow.removeAttribute('aria-disabled')
+  pumpFollow.removeAttribute('title')
+}
+
+const highlights = {
+  discount: {
+    title: 'Discount',
+    slides: ['Discount 1.jpg', 'Discount 2.jpg', 'Discount 3.jpg'].map(file => ({ file }))
+  },
+  links: {
+    title: 'Links',
+    slides: [
+      { file: highlightAssets.etsy, title: 'Shop Nola on Etsy', url: shopLinks.etsy },
+      { file: 'media/nola.webp', title: 'Dog hat', url: shopLinks.doghat },
+      { file: highlightAssets.sunnies, title: 'Sunnies', url: shopLinks.sunnies },
+      { file: highlightAssets.yoda, title: 'Yoda', url: shopLinks.yoda },
+      { file: highlightAssets.fittrack, title: 'FitTrack', url: shopLinks.fittrack },
+      { file: highlightAssets.christmasCover, title: 'Christmas hat', post: 'christmas-hat' }
+    ]
+  },
+  baby: {
+    title: 'Baby Nola',
+    slides: ['BabyNola.jpg', ...Array.from({ length:9 }, (_, i) => 'BabyNola' + (i + 1) + '.jpg')].map(file => ({ file }))
+  },
+  adventure: {
+    title: 'Adventure',
+    slides: ['Adventure1.jpg', ...Array.from({ length:6 }, (_, i) => 'adventure' + (i + 2) + '.jpg')].map(file => ({ file }))
+  },
+  etsy: {
+    title: 'etsy.com',
+    slides: [{ file: highlightAssets.etsy, title: 'Visit Nola’s Etsy shop', url: shopLinks.etsy }]
+  }
+}
+
+const story = element('dialog', 'story-dialog')
+story.id = 'story-dialog'
+story.setAttribute('aria-labelledby','story-name')
+story.innerHTML = [
+  '<div class="story-stage"><img class="story-image" alt="">',
+  '<video class="story-video" muted playsinline preload="metadata" hidden inert></video>',
+  '<header class="story-header"><div class="story-progress" aria-hidden="true"></div>',
+  '<h2 id="story-name"></h2>',
+  '<form method="dialog"><button class="close" aria-label="Close highlight">×</button></form></header>',
+  '<div class="story-link"></div><p class="story-message" role="status" hidden></p>',
+  '<button type="button" class="story-arrow story-back" aria-label="Previous slide">‹</button>',
+  '<button type="button" class="story-arrow story-next" aria-label="Next slide">›</button>',
+  '<span class="visually-hidden" role="status" data-story-status></span></div>'
+].join('')
+document.body.append(story)
+const storyImage = story.querySelector('.story-image')
+const storyVideo = story.querySelector('.story-video')
+const storyLink = story.querySelector('.story-link')
+const etsyCover = document.querySelector('[data-story="etsy"] img')
+for (const image of [storyImage, etsyCover]) {
+  const fallback = mediaPath('media/nola.webp')
+  image.addEventListener('error', () => {
+    if (image.getAttribute('src') !== fallback) image.src = fallback
+  })
+}
+const storyMessage = story.querySelector('.story-message')
+const storyProgress = story.querySelector('.story-progress')
+if (etsyCover.complete && !etsyCover.naturalWidth) etsyCover.src = mediaPath('media/nola.webp')
+const storyBack = story.querySelector('.story-back')
+const storyNext = story.querySelector('.story-next')
+let activeStory, storyIndex
+let pendingStoryPost = null
+
+function mediaPath(file) {
+  return './' + file.split('/').map(encodeURIComponent).join('/')
+}
+
+function renderStory(index) {
+  storyIndex = Math.max(0, Math.min(index, activeStory.slides.length - 1))
+  const item = activeStory.slides[storyIndex]
+  storyImage.alt = item.title || activeStory.title + ' · photo ' + (storyIndex + 1)
+  storyImage.src = mediaPath(item.file)
+  storyVideo.hidden = true
+  storyVideo.onloadeddata = null
+  storyVideo.removeAttribute('src')
+  storyVideo.load()
+  storyMessage.hidden = true
+  storyLink.replaceChildren()
+  if (item.url) {
+    const link = element('a', 'button secondary', item.title)
+    link.href = item.url
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    storyLink.append(link)
+  }
+  if (item.post) {
+    const post = posts.find(entry => entry.id === item.post)
+    if (post) {
+      storyVideo.onloadeddata = () => { storyVideo.hidden = false }
+      storyVideo.src = mediaPath(post.files[0]) + '#t=0.1'
+      const play = button('Open Christmas hat video')
+      play.onclick = () => {
+        pendingStoryPost = post
+        story.close()
+      }
+      storyLink.append(play)
+    } else {
+      storyMessage.textContent = 'Christmas video coming soon.'
+      storyMessage.hidden = false
+    }
+  }
+  storyBack.hidden = storyIndex === 0
+  storyNext.hidden = storyIndex === activeStory.slides.length - 1
+  Array.from(storyProgress.children).forEach((line, i) => line.classList.toggle('active', i <= storyIndex))
+  story.querySelector('[data-story-status]').textContent = 'Slide ' + (storyIndex + 1) + ' of ' + activeStory.slides.length
+}
+
+function openHighlight(collection) {
+  activeStory = collection
+  story.querySelector('#story-name').textContent = collection.title
+  storyProgress.replaceChildren(...collection.slides.map(() => element('i')))
+  renderStory(0)
+  story.showModal()
+}
+
+for (const trigger of document.querySelectorAll('[data-story]')) {
+  trigger.onclick = () => openHighlight(highlights[trigger.dataset.story])
+}
+
+storyBack.onclick = () => renderStory(storyIndex - 1)
+storyNext.onclick = () => renderStory(storyIndex + 1)
+story.addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight'].includes(event.key)) return
+  event.preventDefault()
+  renderStory(storyIndex + (event.key === 'ArrowRight' ? 1 : -1))
+})
+let storyTouch
+storyImage.addEventListener('touchstart', event => { storyTouch = event.touches[0] }, { passive:true })
+storyImage.addEventListener('touchcancel', () => { storyTouch = null }, { passive:true })
+storyImage.addEventListener('touchend', event => {
+  if (!storyTouch) return
+  const end = event.changedTouches[0]
+  const dx = end.clientX - storyTouch.clientX
+  const dy = end.clientY - storyTouch.clientY
+  storyTouch = null
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) renderStory(storyIndex + (dx < 0 ? 1 : -1))
+}, { passive:true })
+story.addEventListener('click', event => { if (event.target === story) story.close() })
+story.addEventListener('close', () => {
+  if (story.open) return
+  storyVideo.onloadeddata = null
+  storyVideo.removeAttribute('src')
+  storyVideo.load()
+  const post = pendingStoryPost
+  pendingStoryPost = null
+  if (post) openPost(post)
+})
+
 const gallery = document.querySelector('.photo-grid')
 const counter = document.querySelector('.gallery-bar > span')
 const filter = button('Saved posts')
@@ -568,22 +699,30 @@ let replyTarget = null
 let slideRequest = 0
 const photoCache = new Map()
 
-const avatarChoices = ['nola', 'portrait', 'cap', 'knit', 'sprout', 'sunny', 'purple']
 const uploadedAvatar = /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/
 let visitorAvatar = read('nola-comment-avatar', '')
 
-function avatarIndex(seed) {
-  let hash = 0
-  for (const char of seed) hash = (Math.imul(31, hash) + char.codePointAt(0)) >>> 0
-  return hash % avatarChoices.length
-}
-
-const visitorDefault = 'default-' + avatarIndex(visitor)
-
 function avatarURL(value, seed) {
   if (typeof value === 'string' && value.length <= 16000 && uploadedAvatar.test(value)) return value
-  const match = typeof value === 'string' && /^default-([0-6])$/.exec(value)
-  return 'media/' + avatarChoices[match ? Number(match[1]) : avatarIndex(seed)] + '.webp'
+  let hash = 2166136261
+  for (const char of seed) hash = Math.imul(hash ^ char.codePointAt(0), 16777619) >>> 0
+  const hue = hash % 360
+  const coat = 'hsl(' + ((hue + 28) % 360) + ' 48% ' + (52 + (hash >>> 10) % 24) + '%)'
+  const angle = (hash >>> 8) % 34 - 17
+  const mark = 16 + (hash >>> 19) % 10
+  const svg = [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">',
+    '<rect width="64" height="64" fill="hsl(' + hue + ' 62% 87%)"/>',
+    '<circle cx="' + (8 + (hash >>> 14) % 45) + '" cy="' + (8 + (hash >>> 23) % 30) + '" r="6" fill="#fff8"/>',
+    '<g transform="rotate(' + angle + ' 32 35)" fill="' + coat + '">',
+    '<path d="M19 30Q1 2 22 12L31 27M44 30Q62 2 42 12L33 27"/>',
+    '<ellipse cx="32" cy="36" rx="18" ry="19"/>',
+    '<ellipse fill="#fff8" cx="' + mark + '" cy="37" rx="5" ry="8"/>',
+    '<circle fill="#312637" cx="25" cy="33" r="2.5"/><circle fill="#312637" cx="39" cy="33" r="2.5"/>',
+    '<ellipse fill="#312637" cx="32" cy="42" rx="3.6" ry="2.6"/>',
+    '</g></svg>'
+  ].join('')
+  return 'data:image/svg+xml,' + encodeURIComponent(svg)
 }
 
 function avatarImage(value, seed) {
@@ -591,8 +730,28 @@ function avatarImage(value, seed) {
   picture.alt = ''
   picture.width = picture.height = 34
   picture.src = avatarURL(value, seed)
-  picture.addEventListener('error', () => { picture.src = 'media/nola.webp' }, { once: true })
+  picture.addEventListener('error', () => { picture.src = avatarURL(null, seed) }, { once: true })
   return picture
+}
+
+const originalAvatarSlots = new Map()
+for (const post of [...posts, christmasPost]) {
+  post.comments.forEach(([author], index) => {
+    if (author.toLowerCase() !== 'nolatheiggy') {
+      originalAvatarSlots.set(post.id + ':ig-' + (index + 1), originalAvatarSlots.size)
+    }
+  })
+}
+
+function commentAvatar(comment, isNola) {
+  if (isNola) return postAuthorAvatar()
+  const slot = originalAvatarSlots.get(current.id + ':' + comment.id)
+  if (slot === undefined) return avatarImage(comment.avatar, comment.id)
+
+  const photo = element('span', 'comment-avatar avatar-photo-tile')
+  photo.setAttribute('aria-hidden', 'true')
+  photo.style.backgroundPosition = (slot % 8 * 100 / 7) + '% ' + (Math.floor(slot / 8) * 100 / 5) + '%'
+  return photo
 }
 
 async function prepareAvatar(file) {
@@ -734,7 +893,16 @@ function commentRow(comment, nested = false) {
   const row = element('li')
   const content = element('div', 'comment-content')
   const body = element('div')
-  body.append(element('strong', '', comment.author || 'Visitor'))
+  const isNola = comment.author?.toLowerCase() === '@nolatheiggy'
+  const name = element('strong', 'comment-author-name', comment.author || 'Visitor')
+  if (isNola) {
+    const verified = badge.cloneNode(true)
+    verified.removeAttribute('aria-hidden')
+    verified.setAttribute('aria-label', 'Verified original profile')
+    verified.setAttribute('role', 'img')
+    name.append(verified)
+  }
+  body.append(name)
   if (comment.author) body.append(element('span', 'discussion-note', ' · Original comment'))
   body.append(element('p', '', comment.body))
   const actions = element('div', 'discussion-actions')
@@ -752,7 +920,7 @@ function commentRow(comment, nested = false) {
     actions.append(reply)
   }
   body.append(actions)
-  content.append(avatarImage(comment.avatar, comment.author || comment.id), body)
+  content.append(commentAvatar(comment, isNola), body)
   row.append(content)
   return row
 }
@@ -780,7 +948,7 @@ function renderDiscussion() {
 
 function avatarPicker() {
   const picker = element('div', 'avatar-picker')
-  const preview = avatarImage(visitorAvatar || visitorDefault, visitor)
+  const preview = avatarImage(visitorAvatar, visitor)
   const pickerButton = button('Upload avatar')
   const remove = button('Use default')
   const fileInput = element('input')
@@ -794,7 +962,7 @@ function avatarPicker() {
   remove.onclick = () => {
     visitorAvatar = ''
     write('nola-comment-avatar', visitorAvatar)
-    preview.src = avatarURL(visitorDefault, visitor)
+    preview.src = avatarURL(null, visitor)
     remove.hidden = true
     feedback.textContent = ''
   }
@@ -843,7 +1011,7 @@ function renderComposer(draft = '') {
     if (!body) return
     const id = input.dataset.pending || crypto.randomUUID()
     input.dataset.pending = id
-    const avatar = visitorAvatar || visitorDefault
+    const avatar = visitorAvatar || null
     if (await mutate('comments', { id, parent: replyTarget?.id ?? null, body, avatar })) {
       replyTarget = null
       renderComposer()
@@ -1000,6 +1168,25 @@ modal.addEventListener('close', () => {
 })
 
 renderGrid()
-const linked = posts.find(post => post.id === new URLSearchParams(location.search).get('post'))
+const postParam = new URLSearchParams(location.search).get('post')
+const linked = posts.find(post => post.id === postParam)
 if (linked) openPost(linked)
+
+// The source video can be uploaded separately from the website update.
+async function enableChristmasPost() {
+  try {
+    const file = mediaPath(christmasPost.files[0])
+    const response = await fetch(file, { method:'HEAD' })
+    if (!response.ok || !response.headers.get('content-type')?.startsWith('video/')) return
+    posts.unshift(christmasPost)
+    renderGrid()
+    if (story.open && activeStory === highlights.links && activeStory.slides[storyIndex].post === christmasPost.id) {
+      renderStory(storyIndex)
+    }
+    if (postParam === christmasPost.id && !modal.open && !story.open) openPost(christmasPost)
+  } catch {
+    // Keep the existing gallery available if the video is still being uploaded.
+  }
+}
+enableChristmasPost()
 })()
