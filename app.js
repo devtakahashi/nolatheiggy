@@ -421,7 +421,7 @@ profileSource.append(badge)
 profileSource.setAttribute('aria-label', '@nolatheiggy, verified original profile')
 profileSource.title = 'Verified original profile'
 document.querySelector('.profile .actions a[href*="instagram.com"]')?.remove()
-document.querySelector('.profile-copy .handle').after(profileSource)
+document.querySelector('.profile-title').before(profileSource)
 
 const styles = element('style')
 styles.textContent = [
@@ -461,7 +461,16 @@ styles.textContent = [
   '.carousel-dots button::before { content:""; width:7px; height:7px; border-radius:50%; background:#ffffff9c; box-shadow:0 0 3px #000a }',
   '.carousel-dots button[aria-current="true"]::before { background:#fff; width:9px; height:9px }',
   '.discussion-panel { padding:22px; max-height:78dvh; overflow:auto; min-width:0 }',
-  '.discussion-panel h2 { margin:0 38px 10px 0; font-family:Georgia,serif }',
+  '.post-author-bar { margin:-22px -22px 16px; padding:13px 62px 13px 22px; border-bottom:1px solid var(--line) }',
+  '.post-author { display:inline-flex; gap:8px; align-items:center; color:var(--ink); font-weight:700; font-size:.875rem; min-height:34px }',
+  '.post-author .source-badge { flex:0 0 15px; width:15px; height:15px; font-size:10px }',
+  '.post-author-avatar { display:block; width:34px; height:34px; object-fit:cover; border-radius:50%; border:1px solid var(--line) }',
+  '.post-caption-block { display:flex; gap:10px; align-items:flex-start; margin-bottom:16px }',
+  '.post-caption-block > .post-author-avatar { flex-shrink:0 }',
+  '.post-caption-copy { min-width:0 }',
+  '.post-caption-copy .post-author { min-height:0; margin-bottom:4px }',
+  '.post-caption { margin:0 }',
+  '@media(max-width:680px){.post-author-bar{margin:-16px -16px 12px;padding:12px 58px 12px 16px}}',
   '.post-caption,.discussion-list { overflow-wrap:anywhere } .post-caption { white-space:pre-wrap }',
   '.post-actions,.discussion-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px }',
   '.post-actions button[aria-pressed="true"],.discussion-actions button[aria-pressed="true"] { color:var(--accent); background:var(--soft) }',
@@ -505,7 +514,9 @@ modal.innerHTML = [
   '<div class="carousel-nav"><button type="button" data-prev aria-label="Previous image">‹</button>',
   '<div class="carousel-dots"></div><button type="button" data-next aria-label="Next image">›</button>',
   '<span class="visually-hidden" role="status"></span></div></div></div>',
-  '<div class="discussion-panel"><h2 id="post-name"></h2><p class="post-caption"></p>',
+  '<div class="discussion-panel"><h2 id="post-name" class="visually-hidden"></h2>',
+  '<header class="post-author-bar"></header>',
+  '<div class="post-caption-block"><div class="post-caption-copy"><p class="post-caption"></p></div></div>',
   '<div class="post-actions"><button class="button secondary" type="button" data-heart></button>',
   '<button class="button secondary" type="button" data-save><i class="post-bookmark" aria-hidden="true"></i><span>Save</span></button>',
   '<button class="button secondary" type="button" data-share>Share</button></div>',
@@ -517,6 +528,26 @@ modal.innerHTML = [
 document.body.append(modal)
 
 const find = selector => modal.querySelector(selector)
+function postAuthorAvatar() {
+  const avatar = element('img', 'post-author-avatar')
+  avatar.src = 'media/nola.webp'
+  avatar.alt = ''
+  avatar.width = avatar.height = 34
+  return avatar
+}
+
+function postAuthorLink() {
+  const link = profileSource.cloneNode(true)
+  link.className = 'post-author'
+  return link
+}
+
+const headerAuthor = postAuthorLink()
+headerAuthor.prepend(postAuthorAvatar())
+find('.post-author-bar').append(headerAuthor)
+find('.post-caption-block').prepend(postAuthorAvatar())
+find('.post-caption-copy').prepend(postAuthorLink())
+
 const frame = find('.post-frame')
 const dots = find('.carousel-dots')
 const slideFeedback = find('.slide-feedback')
